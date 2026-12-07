@@ -1,472 +1,307 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <!--
-        Save this file in your project-folder:
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor | Online Store | Portfolio Project</title>
+  <meta name="description" content="A selection of books about web design, web development and website planning." />
+  <style>
+    /* Reset básico (Tailwind Preflight) */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #1e293b; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; background: transparent; }
 
-        project-folder/
-        ├── index.html        ← this file
-        └── assets/
-            ├── img/          ← images:  src="assets/img/..."
-            └── videos/       ← videos:  src="assets/videos/..."
+    /* Utilitários Tailwind */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-grow { flex-grow: 1; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
 
-        The sample images and videos in the generators load from lunevedy.com,
-        so they work wherever this file is saved. Paths to your own images and
-        videos start with assets/, so they only work when this file sits
-        directly inside your project-folder.
-    -->
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .h-16 { height: 4rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .aspect-\[3\/4\] { aspect-ratio: 3 / 4; }
 
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .object-cover { object-fit: cover; }
 
-        <title>My page title</title>
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .gap-4 { gap: 1rem; }
+    .gap-8 { gap: 2rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
 
-        <meta
-            name="description"
-            content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal."
-        />
+    .p-5 { padding: 1.25rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
 
-        <!-- Preload the hero image so it appears as soon as possible -->
-        <link
-            rel="preload"
-            as="image"
-            href="https://lunevedy.com/v2/assets/img/hero-image.jpg"
-        />
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-snug { line-height: 1.375; }
+    .text-center { text-align: center; }
 
-        <!-- Tailwind CSS (include once per page) -->
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    /* Cores Dark Mode */
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-indigo-950 { background-color: #1e1b4b; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-indigo-400 { color: #818cf8; }
 
-        <!--
-        All the page's CSS goes in this one style element.
-        Paste each block type's CSS once, even if you use that block type several times.
-    -->
-        <style type="text/tailwindcss">
-            /* Paste CSS styles here */
-            /* ===== Four-column section ===== */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-slate-800 { border-color: #1e293b; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3); }
 
-            @layer components {
-                .four-col {
-                    @apply w-full px-6 py-16 md:px-12 md:py-24;
-                }
+    .transition { transition-property: color, background-color, border-color, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-300 { transition-duration: 300ms; }
 
-                /* Intro: centred above the columns. Width is measured in
-       characters (60ch is about 600px at this 18px text size). */
-                .four-col-intro {
-                    @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
-                }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+    .hover\:text-indigo-400:hover { color: #818cf8; }
+    .hover\:border-slate-700:hover { border-color: #334155; }
+    .hover\:scale-105:hover { transform: scale(1.05); }
 
-                .four-col-intro h2 {
-                    @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
-                }
+    /* Responsividade */
+    @media (min-width: 640px) {
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:hidden { display: none; }
+      .md\:flex { display: flex; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:text-left { text-align: left; }
+      .md\:space-x-8 > * + * { margin-left: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-300 antialiased flex flex-col min-h-screen">
 
-                .four-col-intro p {
-                    @apply mt-3 text-xl leading-relaxed;
-                }
+  <!-- Navbar -->
+  <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="../index.html" class="text-xl font-bold tracking-tight text-slate-100">
+          Victor<span class="text-indigo-400">.</span>
+        </a>
 
-                /* "Intro alignment: Left": add four-col-intro-left to the section.
-       The intro lines up with the left edge of the cards, and its
-       text stays a readable width. */
-                .four-col-intro-left .four-col-intro {
-                    @apply max-w-[460px] text-left md:max-w-[1356px];
-                }
+        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu"
+          class="md:hidden inline-flex items-center justify-center px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">
+          Menu
+        </button>
 
-                .four-col-small-2.four-col-intro-left .four-col-intro {
-                    @apply max-w-[1356px];
-                }
+        <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
+          <a href="../index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Home</a>
+          <a href="../portfolio/index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Portfolio</a>
+          <a href="index.html" class="text-sm font-semibold text-indigo-400">Store</a>
+          <a href="../contact/index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Contact</a>
+        </div>
+      </div>
 
-                .four-col-intro-left .four-col-intro > * {
-                    @apply max-w-[60ch];
-                }
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+        <a href="../index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Home</a>
+        <a href="../portfolio/index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Portfolio</a>
+        <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-indigo-400 bg-indigo-950">Store</a>
+        <a href="../contact/index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-                /* Phones: one centred column no wider than the images (460px).
-       From md (768px): two columns. From xl (1280px): four columns. */
-                .four-col-grid {
-                    @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
-                }
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Hero -->
+    <header class="bg-slate-900 border-b border-slate-800 py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-2">
+          Online book store
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-100 mb-4">
+          Store
+        </h1>
+        <p class="text-lg text-slate-400 max-w-2xl">
+          A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.
+        </p>
+      </div>
+    </header>
 
-                /* Optional: two columns on phones too */
-                .four-col-small-2 .four-col-grid {
-                    @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
-                }
+    <!-- Store Grid -->
+    <section class="py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
-                .four-col-card {
-                    @apply flex flex-col;
-                }
+          <!-- Book 1 -->
+          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
+            <a href="https://link.amazon/B0hnxfLhN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+              aria-label="View The Principles of Beautiful Web Design on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
+              <img src="assets/img/beautiful-web-design.png" alt="The Principles of Beautiful Web Design book cover"
+                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </a>
+            <div class="p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
+                  The Principles of Beautiful Web Design – 4th Edition
+                </h2>
+                <p class="text-sm text-slate-400 mb-4">Jason Beaird &amp; Alex Walker</p>
+              </div>
+              <a href="https://link.amazon/B0hnxfLhN" target="_blank" rel="noopener noreferrer"
+                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
+                Buy now
+              </a>
+            </div>
+          </article>
 
-                .four-col-card img {
-                    @apply block h-auto w-full;
-                }
+          <!-- Book 2 -->
+          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
+            <a href="https://link.amazon/B0dWn63FN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+              aria-label="View Responsive Web Design on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
+              <img src="assets/img/responsive-web-design-frain.jpg" alt="Responsive Web Design with HTML5 and CSS3 book cover"
+                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </a>
+            <div class="p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
+                  Responsive Web Design
+                </h2>
+                <p class="text-sm text-slate-400 mb-4">Ben Frain</p>
+              </div>
+              <a href="https://link.amazon/B0dWn63FN" target="_blank" rel="noopener noreferrer"
+                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
+                Buy now
+              </a>
+            </div>
+          </article>
 
-                /* Fixed card text sizes, which suit the narrow columns */
-                .four-col-card h3 {
-                    @apply mt-4 text-lg md:text-xl font-normal leading-snug;
-                }
+          <!-- Book 3 -->
+          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
+            <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+              aria-label="View The Complete Website Planning Guide on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
+              <img src="assets/img/complete-website-planning.png" alt="The Complete Website Planning Guide book cover"
+                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </a>
+            <div class="p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
+                  The Complete Website Planning Guide
+                </h2>
+                <p class="text-sm text-slate-400 mb-4">Darryl King</p>
+              </div>
+              <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
+                Buy now
+              </a>
+            </div>
+          </article>
 
-                .four-col-card p {
-                    @apply mt-2 text-base leading-normal;
-                }
+          <!-- Book 4 -->
+          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
+            <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+              aria-label="View Making Your Website Work on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
+              <img src="assets/img/making-your-website-work.png" alt="Making Your Website Work book cover"
+                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </a>
+            <div class="p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
+                  Making Your Website Work
+                </h2>
+                <p class="text-sm text-slate-400 mb-4">Gill Andrews</p>
+              </div>
+              <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
+                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
+                Buy now
+              </a>
+            </div>
+          </article>
 
-                /* Column background: coloured cards with padding and rounded corners;
-       the image runs edge to edge across the top. */
-                .four-col-card-bg .four-col-card {
-                    @apply overflow-hidden rounded-xl;
-                }
+        </div>
+      </div>
+    </section>
+  </main>
 
-                .four-col-card-bg .four-col-card-body {
-                    @apply px-6 pb-6;
-                }
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left">
+        <strong class="text-slate-100 font-semibold">Victor</strong><br />
+        <span>Computing student · Front-end development</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="../index.html" class="hover:text-indigo-400 transition">Home</a>
+        <span>·</span>
+        <a href="../portfolio/index.html" class="hover:text-indigo-400 transition">Portfolio</a>
+        <span>·</span>
+        <a href="../contact/index.html" class="hover:text-indigo-400 transition">Contact</a>
+        <span>·</span>
+        <a href="../privacy.html" class="hover:text-indigo-400 transition">Legal &amp; Privacy</a>
+      </div>
+      <div>
+        Copyright © 2026 Victor. All rights reserved.
+      </div>
+    </div>
+  </footer>
 
-                /* Card icons: shown instead of the image. Size and colour are
-       classes in the HTML. */
-                .four-col-icon {
-                    @apply block shrink-0;
-                }
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
 
-                .four-col-card-bg .four-col-icon {
-                    @apply mx-6 mt-6;
-                }
-
-                /* Card borders: add four-col-bordered to the section. The card gets
-       padding, so the image sits inside the border. Thickness, corners,
-       shadow and colours are classes on each card in the HTML. */
-                .four-col-bordered .four-col-card {
-                    @apply p-3;
-                }
-
-                .four-col-bordered .four-col-card-body {
-                    @apply px-0 pb-0;
-                }
-
-                .four-col-bordered .four-col-icon {
-                    @apply m-0;
-                }
-
-                /* Rounded cards: slightly smaller rounded corners on the image */
-                .four-col-bordered .four-col-card.rounded-xl img,
-                .four-col-bordered
-                    .four-col-card.rounded-xl
-                    .four-col-image-link {
-                    @apply rounded-lg;
-                }
-
-                /* H3 links: always underlined to show they are clickable.
-       Their colours are classes in the HTML.
-       Thickness and offset are in em, so they scale with the text. */
-                .four-col-card h3 a {
-                    @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
-                }
-
-                .four-col-card h3 a:focus-visible {
-                    outline: 2px solid currentColor;
-                    outline-offset: 3px;
-                    border-radius: 2px;
-                }
-
-                /* Image links: on hover or keyboard focus the image zooms in
-       slightly within its frame and darkens a little. */
-                .four-col-image-link {
-                    @apply block overflow-hidden;
-                }
-
-                .four-col-image-link img {
-                    transition:
-                        transform 300ms ease-out,
-                        filter 300ms ease-out;
-                }
-
-                .four-col-image-link:hover img,
-                .four-col-image-link:focus-visible img {
-                    transform: scale(1.05);
-                    filter: brightness(0.85);
-                }
-
-                /* Focus ring drawn inside the image, so rounded cards cannot clip it */
-                .four-col-image-link:focus-visible {
-                    outline: 3px solid white;
-                    outline-offset: -6px;
-                }
-
-                /* Reduced motion: keep the darkening, drop the zoom */
-                @media (prefers-reduced-motion: reduce) {
-                    .four-col-image-link img {
-                        transition: filter 300ms ease-out;
-                    }
-
-                    .four-col-image-link:hover img,
-                    .four-col-image-link:focus-visible img {
-                        transform: none;
-                    }
-                }
-
-                /* Card buttons: the last item in each card. The card body stretches,
-       so buttons line up along the bottom of each row of cards. */
-                .four-col-card-body {
-                    @apply flex flex-1 flex-col;
-                }
-
-                .four-col-buttons {
-                    @apply mt-auto flex flex-wrap gap-4 pt-6;
-                }
-
-                /* A link styled as a button; its shape and colours are classes in the HTML. */
-                .four-col-button {
-                    @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-sm font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
-                }
-
-                /* Optional icon after the button text */
-                .four-col-button-icon {
-                    @apply size-4 shrink-0 transition-transform duration-200;
-                }
-
-                /* Arrows nudge in their direction on hover */
-                .four-col-button:hover .four-col-icon-nudge-right {
-                    @apply motion-safe:translate-x-0.75;
-                }
-
-                .four-col-button:hover .four-col-icon-nudge-up-right {
-                    @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
-                }
-
-                /* Edited text stays plain and wraps safely */
-                .four-col-intro h2,
-                .four-col-intro p,
-                .four-col-card h3,
-                .four-col-card p {
-                    overflow-wrap: anywhere;
-                    white-space: pre-wrap;
-                }
-
-                /* Badge: a short label above the H2. Its shape, weight and
-       colours are classes in the HTML. */
-                .four-col-badge {
-                    @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
-                    overflow-wrap: anywhere;
-                    white-space: pre-wrap;
-                }
-
-                .four-col .four-col-badge + * {
-                    @apply mt-0;
-                }
-            }
-        </style>
-    </head>
-
-    <body>
-        <nav>
-            <!-- Navigation will go here later -->
-        </nav>
-
-        <!--
-        1. HERO
-        Paste your hero block here (it starts with <header class="hero">).
-        Use one hero per page: it contains the page's only h1.
-    -->
-
-        <main>
-            <!--
-            2. SECTIONS
-            Paste section blocks here, in the order you want them.
-            Sections use h2 headings; cards inside them use h3.
-        -->
-            <!-- Four-column section -->
-            <section class="four-col four-col-intro-left bg-slate-800">
-                <div class="four-col-intro">
-                    <h2 class="text-green-300 font-bold text-5xl md:text-6xl">
-                        Store
-                    </h2>
-                    <p class="text-white text-2xl">
-                        A selection of hand-picked quality books from Amazon to
-                        enhance your web design, web development, digital
-                        business and programming skills.
-                    </p>
-                </div>
-
-                <div class="four-col-grid">
-                    <article class="four-col-card">
-                        <a class="four-col-image-link" href="#"
-                            ><img
-                                src="https://m.media-amazon.com/images/I/6153ole1OtL._SY522_.jpg"
-                                alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside"
-                                width="460"
-                                height="280"
-                                loading="lazy"
-                                decoding="async"
-                        /></a>
-                        <div class="four-col-card-body">
-                            <h3 class="text-white font-bold">
-                                Lunevedy Cafe Bakery
-                            </h3>
-                            <p class="text-white">
-                                Our friendly baristas are waiting to pour your
-                                favourite beverage. We use only expertly
-                                selected coffee beans and tea leaves.
-                            </p>
-                            <div class="four-col-buttons">
-                                <a
-                                    href="#"
-                                    class="four-col-button rounded-lg bg-yellow-300 text-black hover:bg-yellow-200"
-                                >
-                                    Learn more
-                                    <svg
-                                        class="four-col-button-icon four-col-icon-nudge-right"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                                        />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="four-col-card">
-                        <a class="four-col-image-link" href="#"
-                            ><img
-                                src="https://m.media-amazon.com/images/I/41v+t8lpAZL._SX342_SY445_ML2_.jpg"
-                                alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall"
-                                width="460"
-                                height="280"
-                                loading="lazy"
-                                decoding="async"
-                        /></a>
-                        <div class="four-col-card-body">
-                            <h3 class="text-white font-bold">
-                                Lunevedy Fashion Store
-                            </h3>
-                            <p class="text-white">
-                                Level up your look with our ever-changing
-                                selection of on-trend brands. We ship to almost
-                                everywhere in the world.
-                            </p>
-                            <div class="four-col-buttons">
-                                <a
-                                    href="#"
-                                    class="four-col-button rounded-lg bg-yellow-300 text-black hover:bg-yellow-200"
-                                >
-                                    Learn more
-                                    <svg
-                                        class="four-col-button-icon four-col-icon-nudge-right"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                                        />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="four-col-card">
-                        <a class="four-col-image-link" href="#"
-                            ><img
-                                src="https://m.media-amazon.com/images/I/616jWb9m1LL._SY522_.jpg"
-                                alt="Person working on a laptop at a wooden desk beside a window"
-                                width="460"
-                                height="280"
-                                loading="lazy"
-                                decoding="async"
-                        /></a>
-                        <div class="four-col-card-body">
-                            <h3 class="text-white font-bold">
-                                Learn JavaScript today
-                            </h3>
-                            <p class="text-white">
-                                Supercharge your web design career with the
-                                Lunevedy: JavaScript for Beginners training
-                                course.
-                            </p>
-                            <div class="four-col-buttons">
-                                <a
-                                    href="#"
-                                    class="four-col-button rounded-lg bg-yellow-300 text-black hover:bg-yellow-200"
-                                >
-                                    Learn more
-                                    <svg
-                                        class="four-col-button-icon four-col-icon-nudge-right"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                                        />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="four-col-card">
-                        <a class="four-col-image-link" href="#"
-                            ><img
-                                src="https://filipelutz.github.io/portfolio/store/assets/img/making-your-website-work.png"
-                                alt="Blue-tiled Lisbon building with wrought-iron balconies and lit shopfronts at dusk"
-                                width="460"
-                                height="280"
-                                loading="lazy"
-                                decoding="async"
-                        /></a>
-                        <div class="four-col-card-body">
-                            <h3 class="text-white font-bold">
-                                Lunevedy Travel
-                            </h3>
-                            <p class="text-white">
-                                Portugal&#39;s hilly, coastal capital city.
-                                Enjoy the pastel-coloured buildings, the cobbled
-                                streets, and the custard tarts.
-                            </p>
-                            <div class="four-col-buttons">
-                                <a
-                                    href="#"
-                                    class="four-col-button rounded-lg bg-yellow-300 text-black hover:bg-yellow-200"
-                                >
-                                    Learn more
-                                    <svg
-                                        class="four-col-button-icon four-col-icon-nudge-right"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                                        />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <!-- Footer content will go here later -->
-        </footer>
-    </body>
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !isExpanded);
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
 </html>
