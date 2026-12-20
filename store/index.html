@@ -2,307 +2,202 @@
 <html lang="en">
 <head>
   <!-- Victor Nunes 80755 -->
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Victor Nunes | Online Store | Portfolio Project</title>
-  <meta name="description" content="A selection of books about web design, web development and website planning." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victor Nunes | Online Store</title>
+  <meta name="description" content="A selection of books about web design, web development and website planning.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon-vn.svg">
+  <link rel="apple-touch-icon" href="../assets/img/favicon/android-chrome-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Manrope", sans-serif;
+    }
+  </style>
   <style>
-    /* Reset básico (Tailwind Preflight) */
-    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #1e293b; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
-    h1, h2, p { margin: 0; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    button { font-family: inherit; cursor: pointer; background: transparent; }
-
-    /* Utilitários Tailwind */
-    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    .flex { display: flex; }
-    .inline-flex { display: inline-flex; }
-    .grid { display: grid; }
-    .hidden { display: none; }
-    .block { display: block; }
-    .inline-block { display: inline-block; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .flex-grow { flex-grow: 1; }
-    .items-center { align-items: center; }
-    .justify-center { justify-content: center; }
-    .justify-between { justify-content: space-between; }
-
-    .min-h-screen { min-height: 100vh; }
-    .w-full { width: 100%; }
-    .h-full { height: 100%; }
-    .h-16 { height: 4rem; }
-    .max-w-2xl { max-width: 42rem; }
-    .max-w-6xl { max-width: 72rem; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .aspect-\[3\/4\] { aspect-ratio: 3 / 4; }
-
-    .sticky { position: sticky; }
-    .top-0 { top: 0; }
-    .z-50 { z-index: 50; }
-    .overflow-hidden { overflow: hidden; }
-    .object-cover { object-fit: cover; }
-
-    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .gap-4 { gap: 1rem; }
-    .gap-8 { gap: 2rem; }
-    .space-y-2 > * + * { margin-top: 0.5rem; }
-
-    .p-5 { padding: 1.25rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-    .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-    .pb-4 { padding-bottom: 1rem; }
-    .mb-1 { margin-bottom: 0.25rem; }
-    .mb-2 { margin-bottom: 0.5rem; }
-    .mb-4 { margin-bottom: 1rem; }
-
-    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .font-medium { font-weight: 500; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .uppercase { text-transform: uppercase; }
-    .tracking-tight { letter-spacing: -0.025em; }
-    .tracking-wider { letter-spacing: 0.05em; }
-    .leading-snug { line-height: 1.375; }
-    .text-center { text-align: center; }
-
-    /* Cores Dark Mode */
-    .bg-slate-950 { background-color: #020617; }
-    .bg-slate-900 { background-color: #0f172a; }
-    .bg-slate-800 { background-color: #1e293b; }
-    .bg-indigo-950 { background-color: #1e1b4b; }
-    .bg-indigo-600 { background-color: #4f46e5; }
-    .text-white { color: #ffffff; }
-    .text-slate-100 { color: #f1f5f9; }
-    .text-slate-300 { color: #cbd5e1; }
-    .text-slate-400 { color: #94a3b8; }
-    .text-indigo-400 { color: #818cf8; }
-
-    .border { border-width: 1px; }
-    .border-t { border-top-width: 1px; }
-    .border-b { border-bottom-width: 1px; }
-    .border-slate-800 { border-color: #1e293b; }
-    .rounded-md { border-radius: 0.375rem; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3); }
-
-    .transition { transition-property: color, background-color, border-color, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
-    .duration-300 { transition-duration: 300ms; }
-
-    .hover\:bg-slate-800:hover { background-color: #1e293b; }
-    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
-    .hover\:text-indigo-400:hover { color: #818cf8; }
-    .hover\:border-slate-700:hover { border-color: #334155; }
-    .hover\:scale-105:hover { transform: scale(1.05); }
-
-    /* Responsividade */
-    @media (min-width: 640px) {
-      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .sm\:py-20 { padding-top: 5rem; padding-bottom: 5rem; }
-      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
-      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :root {
+      --navy:#102a43;
+      --navy-light:#163b59;
+      --cream:#f8fafc;
+      --gold:#ffb703;
+      --coral:#ff7a59;
+      --slate:#486581;
     }
-    @media (min-width: 768px) {
-      .md\:hidden { display: none; }
-      .md\:flex { display: flex; }
-      .md\:flex-row { flex-direction: row; }
-      .md\:items-center { align-items: center; }
-      .md\:text-left { text-align: left; }
-      .md\:space-x-8 > * + * { margin-left: 2rem; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Manrope",sans-serif; color:#d9e2ec; background:var(--navy); }
+    h1,h2,h3 { font-family:"Space Grotesk",sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; max-width:100%; }
+
+    .site-nav { position:relative; z-index:50; width:100%; background:var(--navy); }
+    .site-nav-bar { display:flex; align-items:center; justify-content:space-between; min-height:76px; max-width:1356px; margin:auto; padding:12px 24px; }
+    .site-nav-logo img { display:block; width:200px; height:52px; object-fit:contain; }
+    .site-nav-toggle { display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; border:0; background:transparent; color:var(--cream); cursor:pointer; }
+    .site-nav-toggle svg { width:28px; height:28px; }
+    .site-nav-icon-close { display:none; }
+    .site-nav-open .site-nav-icon-open { display:none; }
+    .site-nav-open .site-nav-icon-close { display:block; }
+    .site-nav-menu { display:none; position:absolute; top:76px; left:0; right:0; margin:0; padding:8px 24px 20px; list-style:none; background:var(--navy); box-shadow:0 8px 20px rgb(0 0 0 / .18); }
+    .site-nav-open .site-nav-menu { display:flex; flex-direction:column; }
+    .site-nav-link { display:block; padding:12px 0; color:#d9e2ec; font-weight:600; }
+    .site-nav-link[aria-current="page"] { color:var(--gold); }
+    .site-nav-button { display:inline-block; margin-top:8px; border-radius:8px; padding:10px 18px; background:var(--gold); color:var(--navy); font-weight:800; }
+
+    .hero { display:flex; align-items:center; min-height:300px; padding:56px 24px; background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-bottom:1px solid #334e68; }
+    .hero-content { width:100%; max-width:1356px; margin:auto; }
+    .hero h1 { margin:0; color:var(--gold); font-size:clamp(3rem,8vw,5.5rem); line-height:1.05; letter-spacing:-.05em; }
+    .hero h2 { max-width:900px; margin:24px 0 0; color:#d9e2ec; font-size:clamp(1.25rem,3vw,2rem); line-height:1.35; }
+
+    .store-section { padding:64px 24px; background:#163b59; }
+    .store-grid { display:grid; grid-template-columns:1fr; gap:32px; max-width:1356px; margin:auto; }
+    .store-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid #486581; border-radius:16px; background:var(--navy); box-shadow:0 12px 30px rgb(0 0 0 / .12); }
+    .store-card-media { display:block; overflow:hidden; aspect-ratio:3/4; background:#486581; }
+    .store-card-media img { width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
+    .store-card-media:hover img { transform:scale(1.04); }
+    .store-card-body { display:flex; flex:1; flex-direction:column; justify-content:space-between; padding:20px; }
+    .store-card h2 { margin:0; color:var(--cream); font-size:1.125rem; line-height:1.35; }
+    .store-card p { margin:8px 0 18px; color:#bcccdc; font-size:.95rem; }
+    .store-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border-radius:8px; background:var(--gold); color:var(--navy); font-weight:800; transition:background .2s ease; }
+    .store-button:hover { background:#ffd166; }
+
+    .site-footer-main { background:var(--navy); border-top:1px solid #334e68; }
+    .site-footer-inner { max-width:1356px; margin:auto; padding:48px 24px; }
+    .site-footer-name { margin:0; color:var(--cream); font-size:1.25rem; font-weight:800; }
+    .site-footer-tagline { margin:4px 0 24px; color:#bcccdc; font-style:italic; }
+    .site-footer-links { display:flex; flex-wrap:wrap; gap:16px 24px; margin:0; padding:0; list-style:none; }
+    .site-footer-link { color:var(--gold); }
+    .site-footer-link:hover { color:#ffd166; }
+    .site-footer-social { display:flex; gap:16px; margin:24px 0 0; padding:0; list-style:none; }
+    .site-footer-icon { width:20px; height:20px; color:var(--gold); }
+    .site-footer-bottom { padding:18px 24px; text-align:center; background:#0b1f33; color:#bcccdc; font-size:.875rem; }
+    .site-footer-bottom p { margin:0; }
+
+    @media (min-width:640px) {
+      .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
-    @media (min-width: 1024px) {
-      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
-      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (min-width:1024px) {
+      .site-nav-bar { padding-inline:48px; }
+      .site-nav-toggle { display:none; }
+      .site-nav-menu { position:static; display:flex; flex-direction:row; align-items:center; gap:32px; padding:0; background:transparent; box-shadow:none; }
+      .site-nav-link { padding:8px 0; }
+      .site-nav-button { margin-top:0; }
+      .store-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .hero { padding-inline:48px; }
+      .store-section { padding-inline:48px; }
+      .site-footer-inner { padding-inline:48px; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-300 antialiased flex flex-col min-h-screen">
-
-  <!-- Navbar -->
-  <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="../index.html" class="text-xl font-bold tracking-tight text-slate-100">
-          Victor Nunes<span class="text-indigo-400">.</span>
-        </a>
-
-        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu"
-          class="md:hidden inline-flex items-center justify-center px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">
-          Menu
-        </button>
-
-        <div id="nav-links" class="hidden md:flex md:items-center md:space-x-8">
-          <a href="../index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Home</a>
-          <a href="../portfolio/index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Portfolio</a>
-          <a href="index.html" class="text-sm font-semibold text-indigo-400">Store</a>
-          <a href="../contact/index.html" class="text-sm font-medium text-slate-400 hover:text-indigo-400 transition">Contact</a>
-        </div>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
-        <a href="../index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Home</a>
-        <a href="../portfolio/index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Portfolio</a>
-        <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-indigo-400 bg-indigo-950">Store</a>
-        <a href="../contact/index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-slate-300 hover:bg-slate-800">Contact</a>
-      </div>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-nav-bar">
+      <a href="../index.html" class="site-nav-logo"><img src="../assets/img/vn-logo.svg" alt="Victor Nunes"></a>
+      <button type="button" class="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+        <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+        <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+      <ul id="site-nav-menu" class="site-nav-menu">
+        <li><a class="site-nav-link" href="../index.html">HOME</a></li>
+        <li><a class="site-nav-link" href="../portfolio/index.html">PORTFOLIO</a></li>
+        <li><a aria-current="page" class="site-nav-link" href="index.html">STORE</a></li>
+        <li><a class="site-nav-button" href="../contact/index.html">CONTACT</a></li>
+      </ul>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main class="flex-grow">
-    <!-- Hero -->
-    <header class="bg-slate-900 border-b border-slate-800 py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-2">
-          Online book store
-        </p>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-100 mb-4">
-          Store
-        </h1>
-        <p class="text-lg text-slate-400 max-w-2xl">
-          A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.
-        </p>
-      </div>
-    </header>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Store</h1>
+      <h2>Hand-picked books to support your web design, web development and digital skills.</h2>
+    </div>
+  </header>
 
-    <!-- Store Grid -->
-    <section class="py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-
-          <!-- Book 1 -->
-          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
-            <a href="https://link.amazon/B0hnxfLhN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-              aria-label="View The Principles of Beautiful Web Design on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
-              <img src="assets/img/beautiful-web-design.png" alt="The Principles of Beautiful Web Design book cover"
-                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-            </a>
-            <div class="p-5 flex flex-col flex-grow justify-between">
-              <div>
-                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
-                  The Principles of Beautiful Web Design – 4th Edition
-                </h2>
-                <p class="text-sm text-slate-400 mb-4">Jason Beaird &amp; Alex Walker</p>
-              </div>
-              <a href="https://link.amazon/B0hnxfLhN" target="_blank" rel="noopener noreferrer"
-                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
-                Buy now
-              </a>
+  <main>
+    <section class="store-section" aria-label="Available books">
+      <div class="store-grid">
+        <article class="store-card">
+          <a href="https://link.amazon/B0hnxfLhN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-card-media" aria-label="View The Principles of Beautiful Web Design on Amazon">
+            <img src="assets/img/beautiful-web-design.png" alt="The Principles of Beautiful Web Design book cover">
+          </a>
+          <div class="store-card-body">
+            <div>
+              <h2>The Principles of Beautiful Web Design - 4th Edition</h2>
+              <p>Jason Beaird &amp; Alex Walker</p>
             </div>
-          </article>
+            <a href="https://link.amazon/B0hnxfLhN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-button">Buy now</a>
+          </div>
+        </article>
 
-          <!-- Book 2 -->
-          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
-            <a href="https://link.amazon/B0dWn63FN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-              aria-label="View Responsive Web Design on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
-              <img src="assets/img/responsive-web-design-frain.jpg" alt="Responsive Web Design with HTML5 and CSS3 book cover"
-                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-            </a>
-            <div class="p-5 flex flex-col flex-grow justify-between">
-              <div>
-                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
-                  Responsive Web Design
-                </h2>
-                <p class="text-sm text-slate-400 mb-4">Ben Frain</p>
-              </div>
-              <a href="https://link.amazon/B0dWn63FN" target="_blank" rel="noopener noreferrer"
-                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
-                Buy now
-              </a>
+        <article class="store-card">
+          <a href="https://link.amazon/B0dWn63FN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-card-media" aria-label="View Responsive Web Design on Amazon">
+            <img src="assets/img/responsive-web-design-frain.jpg" alt="Responsive Web Design with HTML5 and CSS3 book cover">
+          </a>
+          <div class="store-card-body">
+            <div>
+              <h2>Responsive Web Design</h2>
+              <p>Ben Frain</p>
             </div>
-          </article>
+            <a href="https://link.amazon/B0dWn63FN/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-button">Buy now</a>
+          </div>
+        </article>
 
-          <!-- Book 3 -->
-          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
-            <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-              aria-label="View The Complete Website Planning Guide on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
-              <img src="assets/img/complete-website-planning.png" alt="The Complete Website Planning Guide book cover"
-                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-            </a>
-            <div class="p-5 flex flex-col flex-grow justify-between">
-              <div>
-                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
-                  The Complete Website Planning Guide
-                </h2>
-                <p class="text-sm text-slate-400 mb-4">Darryl King</p>
-              </div>
-              <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
-                Buy now
-              </a>
+        <article class="store-card">
+          <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-card-media" aria-label="View The Complete Website Planning Guide on Amazon">
+            <img src="assets/img/complete-website-planning.png" alt="The Complete Website Planning Guide book cover">
+          </a>
+          <div class="store-card-body">
+            <div>
+              <h2>The Complete Website Planning Guide</h2>
+              <p>Darryl King</p>
             </div>
-          </article>
+            <a href="https://link.amazon/B061sMNaQ/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-button">Buy now</a>
+          </div>
+        </article>
 
-          <!-- Book 4 -->
-          <article class="bg-slate-900 rounded-xl border border-slate-800 hover:border-slate-700 overflow-hidden shadow-sm transition flex flex-col">
-            <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-              aria-label="View Making Your Website Work on Amazon" class="block bg-slate-800 aspect-[3/4] overflow-hidden">
-              <img src="assets/img/making-your-website-work.png" alt="Making Your Website Work book cover"
-                class="w-full h-full object-cover hover:scale-105 transition duration-300" />
-            </a>
-            <div class="p-5 flex flex-col flex-grow justify-between">
-              <div>
-                <h2 class="text-base font-bold text-slate-100 leading-snug mb-1">
-                  Making Your Website Work
-                </h2>
-                <p class="text-sm text-slate-400 mb-4">Gill Andrews</p>
-              </div>
-              <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer"
-                class="inline-block text-center w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition">
-                Buy now
-              </a>
+        <article class="store-card">
+          <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-card-media" aria-label="View Making Your Website Work on Amazon">
+            <img src="assets/img/making-your-website-work.png" alt="Making Your Website Work book cover">
+          </a>
+          <div class="store-card-body">
+            <div>
+              <h2>Making Your Website Work</h2>
+              <p>Gill Andrews</p>
             </div>
-          </article>
-
-        </div>
+            <a href="https://link.amazon/B0gR3Qd5H/ref=nosim?tag=vnpedreira-21" target="_blank" rel="noopener noreferrer" class="store-button">Buy now</a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 border-t border-slate-800 py-8 text-sm text-slate-400">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="text-center md:text-left">
-        <strong class="text-slate-100 font-semibold">Victor Nunes</strong><br />
-        <span>Computing student · Front-end development</span>
+  <footer class="site-footer">
+    <div class="site-footer-main">
+      <div class="site-footer-inner">
+        <p class="site-footer-name">Victor Nunes</p>
+        <p class="site-footer-tagline">Frontend Developer</p>
+        <nav aria-label="Footer">
+          <ul class="site-footer-links">
+            <li><a class="site-footer-link" href="../index.html">Home</a></li>
+            <li><a class="site-footer-link" href="../portfolio/index.html">Portfolio</a></li>
+            <li><a class="site-footer-link" href="index.html">Store</a></li>
+            <li><a class="site-footer-link" href="../contact/index.html">Contact</a></li>
+            <li><a class="site-footer-link" href="../privacy.html">Legal &amp; Privacy</a></li>
+          </ul>
+        </nav>
+        <ul class="site-footer-social" aria-label="Social media">
+          <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          <li><a href="https://github.com/" aria-label="GitHub"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+        </ul>
       </div>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="../index.html" class="hover:text-indigo-400 transition">Home</a>
-        <span>·</span>
-        <a href="../portfolio/index.html" class="hover:text-indigo-400 transition">Portfolio</a>
-        <span>·</span>
-        <a href="../contact/index.html" class="hover:text-indigo-400 transition">Contact</a>
-        <span>·</span>
-        <a href="../privacy.html" class="hover:text-indigo-400 transition">Legal &amp; Privacy</a>
-      </div>
-      <div>
-        Copyright © 2026 Victor Nunes. All rights reserved.
-      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <p>Copyright &copy; 2026 Victor Nunes. All rights reserved.</p>
     </div>
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !isExpanded);
-      mobileMenu.classList.toggle('hidden');
-    });
-  </script>
+  <script src="../assets/js/menus.js"></script>
 </body>
 </html>

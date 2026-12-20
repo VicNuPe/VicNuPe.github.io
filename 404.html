@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Victor Nunes 80755 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Victor Nunes</title>
+  <meta name="description" content="The page you requested could not be found.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon-vn.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon/android-chrome-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#102a43; --cream:#f8fafc; --coral:#ff7a59; --gold:#ffb703; --slate:#486581; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; font-family:"Manrope",sans-serif; color:var(--cream); background:var(--navy); }
+    h1,h2,h3 { font-family:"Space Grotesk",sans-serif; }
+    .nav { display:flex; align-items:center; justify-content:space-between; max-width:1120px; width:100%; margin:auto; padding:18px 24px; }
+    .nav img { width:200px; height:auto; }
+    .nav a { color:var(--cream); text-decoration:none; }
+    main { display:grid; place-items:center; padding:56px 24px; text-align:center; }
+    .error { max-width:720px; }
+    .code { color:var(--gold); font-size:clamp(5rem,16vw,10rem); line-height:.8; margin:0; }
+    h1 { font-size:clamp(2.2rem,6vw,4.5rem); margin:32px 0 16px; }
+    p { color:#d9e2ec; font-size:1.125rem; line-height:1.7; }
+    .button { display:inline-block; margin-top:18px; border-radius:10px; padding:14px 22px; background:var(--gold); color:var(--navy); font-weight:800; text-decoration:none; }
+    footer { text-align:center; padding:24px; color:#bcccdc; border-top:1px solid #334e68; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html" aria-label="Victor Nunes home"><img src="assets/img/vn-logo.svg" alt="Victor Nunes"></a>
+  </header>
+  <main>
+    <section class="error" aria-labelledby="error-title">
+      <p class="code" aria-hidden="true">404</p>
+      <h1 id="error-title">This page has wandered off.</h1>
+      <p>The link may be outdated or the address may have been typed incorrectly.</p>
+      <a class="button" href="index.html">Return to homepage</a>
+    </section>
+  </main>
+  <footer>Victor Nunes &middot; Front-end Developer</footer>
+</body>
+</html>

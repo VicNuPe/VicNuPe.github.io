@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract front-end development workspace</title>
+  <desc id="desc">An original geometric illustration of a browser window, code and warm accent shapes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="1" stop-color="#1c4c63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1020" cy="145" r="220" fill="#ff7a59" opacity=".14"/>
+  <circle cx="160" cy="820" r="280" fill="#ffb703" opacity=".12"/>
+  <g transform="translate(150 150)">
+    <rect width="900" height="600" rx="28" fill="#f8fafc"/>
+    <rect width="900" height="68" rx="28" fill="#dfeaf1"/>
+    <rect y="40" width="900" height="28" fill="#dfeaf1"/>
+    <circle cx="42" cy="34" r="9" fill="#ff7a59"/>
+    <circle cx="72" cy="34" r="9" fill="#ffb703"/>
+    <circle cx="102" cy="34" r="9" fill="#48cae4"/>
+    <rect x="62" y="118" width="250" height="420" rx="18" fill="#102a43"/>
+    <rect x="88" y="150" width="155" height="18" rx="9" fill="#ffb703"/>
+    <rect x="88" y="190" width="198" height="12" rx="6" fill="#87a8b9"/>
+    <rect x="88" y="222" width="172" height="12" rx="6" fill="#87a8b9"/>
+    <rect x="88" y="254" width="200" height="12" rx="6" fill="#87a8b9"/>
+    <rect x="88" y="286" width="132" height="12" rx="6" fill="#87a8b9"/>
+    <rect x="352" y="118" width="486" height="420" rx="18" fill="#edf5f7"/>
+    <rect x="390" y="158" width="410" height="42" rx="8" fill="#102a43"/>
+    <rect x="390" y="230" width="270" height="28" rx="8" fill="#ff7a59"/>
+    <rect x="390" y="280" width="350" height="18" rx="9" fill="#87a8b9"/>
+    <rect x="390" y="318" width="310" height="18" rx="9" fill="#87a8b9"/>
+    <rect x="390" y="356" width="385" height="18" rx="9" fill="#87a8b9"/>
+    <rect x="390" y="410" width="168" height="62" rx="16" fill="#ffb703"/>
+    <rect x="578" y="410" width="168" height="62" rx="16" fill="#102a43"/>
+  </g>
+</svg>
